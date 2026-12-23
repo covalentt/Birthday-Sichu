@@ -13,7 +13,7 @@
   const translatable = $$('[data-zh]').map(node => ({
     node, original: Array.from(node.childNodes), chinese: node.dataset.zh
   }));
-  let chinese = false;
+  let chinese = true;
   const text = (en, zh) => chinese ? zh : en;
 
   const moments = [
@@ -39,11 +39,32 @@
       source: 'our-days', poster: 'our-days'
     },
     {
-      title: ['My baddieeee', '我的小辣妹'],
+      title: ['Favorite person', '我最喜欢的人'],
       caption: ['How am I supposed to act normal when my girlfriend looks like THAT? 😭', '我女朋友这么好看，你让我怎么装淡定啊？😭'],
       images: ['dance', 'laughing'],
       alt: ['You dancing by the mirror', 'Our big smiles'],
       source: 'favorite-person', poster: 'favorite-person'
+    },
+    {
+      title: ['A little closer', '再靠近一点'],
+      caption: ['Even with a screen between us, seeing you makes everything feel closer.', '就算隔着屏幕，看见你，心也像靠近了一点。'],
+      images: ['call-memory', 'sleeping'],
+      alt: ['A video call together on a tablet', 'You resting peacefully during a video call'],
+      source: 'call-together', poster: 'call-together', landscape: true
+    },
+    {
+      title: ['Sleepy calls', '困困的视频通话'],
+      caption: ['One of my favorite little moments: you all cozy, me smiling at my screen.', '我最喜欢的小瞬间之一：你窝在被子里，我对着屏幕傻笑。'],
+      images: ['sleeping', 'call-memory'],
+      alt: ['You resting peacefully during a video call', 'A video call together on a tablet'],
+      source: 'sleepy-call', poster: 'sleepy-call', landscape: true
+    },
+    {
+      title: ['My baddieeee', '我的小辣妹'],
+      caption: ['You in front of the mirror, stealing all my attention again. 😭', '你在镜子前一跳，我的注意力又全被你抢走了。😭'],
+      images: ['dance', 'laughing'],
+      alt: ['You dancing by the mirror', 'Our big smiles'],
+      source: 'mirror-dance', poster: 'mirror-dance'
     }
   ];
   let page = 0;
@@ -51,7 +72,7 @@
   let cake = null;
   let jokeTimer;
   let noticeTimer;
-  let soundtrackWanted = true;
+  let soundtrackWanted = false;
   let mediaBusy = false;
 
   function showNotice(en, zh) {
@@ -62,7 +83,6 @@
     noticeTimer = setTimeout(() => { notice.hidden = true; }, 4300);
   }
 
-  // A click is also a user gesture for browsers that decline audible autoplay.
   function syncMusic() {
     const playing = !song.paused;
     document.body.classList.toggle('playing', playing);
@@ -103,10 +123,6 @@
   song.addEventListener('pause', syncMusic);
   song.volume = .56;
   syncMusic();
-  playSong();
-  document.addEventListener('click', event => {
-    if (!event.target.closest('#music,.sleeve,#encore,#cinema') && !movie.open) playSong();
-  });
 
   // The instant photo has two faces and a shallow mouse-controlled tilt.
   const flip = $('#flip');
@@ -156,11 +172,13 @@
     $('#video-title').textContent = title;
     $('#film').setAttribute('aria-label', text('Play video, ', '播放视频，') + title);
     $('#poster').src = 'media/' + moment.poster + '.jpg';
+    $('#film').classList.toggle('landscape-poster', moment.landscape === true);
     [$('#snap'), $('#extra')].forEach((img, i) => {
       img.src = 'stills/' + moment.images[i] + '.jpg';
       img.alt = moment.alt[i];
     });
-    $('.primary-photo').classList.toggle('wide-photo', moment.images[0] === 'balcony');
+    $('.primary-photo').classList.toggle('wide-photo', ['balcony', 'call-memory', 'sleeping'].includes(moment.images[0]));
+    $('.small-photo').classList.toggle('wide-photo', ['call-memory', 'sleeping'].includes(moment.images[1]));
     dots.forEach((dot, i) => {
       dot.setAttribute('aria-label', moments[i].title[Number(chinese)]);
       if (i === page) dot.setAttribute('aria-current', 'page');
@@ -202,6 +220,7 @@
     video.poster = 'media/' + item.poster + '.jpg';
     video.src = 'media/' + item.source + '.mp4';
     video.muted = true;
+    movie.classList.toggle('landscape', item.landscape === true);
     $('#listen-note').hidden = false;
     movie.showModal();
     video.play().catch(() => { /* Native controls remain available. */ });
@@ -226,6 +245,7 @@
     video.pause();
     video.removeAttribute('src');
     video.load();
+    movie.classList.remove('landscape');
     balanceSound();
     $('#film').focus({ preventScroll: true });
   });
@@ -270,10 +290,14 @@
     approaching.observe($('#wish'));
   } else buildCake();
 
-  language.addEventListener('click', () => {
-    const visible = activeSection();
-    const before = visible.getBoundingClientRect().top;
-    chinese = !chinese;
+  function setLanguage(next, preservePosition = true) {
+    let visible;
+    let before;
+    if (preservePosition) {
+      visible = activeSection();
+      before = visible.getBoundingClientRect().top;
+    }
+    chinese = next;
     document.documentElement.lang = chinese ? 'zh-CN' : 'en';
     document.title = text('Happy birthday, my baby ♡', '生日快乐，我的宝贝 ♡');
     language.textContent = text('中文', 'EN');
@@ -283,17 +307,17 @@
       if (chinese) part.node.textContent = part.chinese;
       else part.node.replaceChildren(...part.original);
     }
+    $('nav').setAttribute('aria-label', text('Chapters', '章节'));
+    $('.pages').setAttribute('aria-label', text('Album pages', '回忆册页面'));
     $('#close').setAttribute('aria-label', text('Close video', '关闭视频'));
     $('.close-booth').setAttribute('aria-label', text('Close photo booth', '关闭大头贴'));
     syncMusic();
     syncFlip();
     showPage(page, false);
     syncWish();
-    window.scrollBy({top:visible.getBoundingClientRect().top - before, behavior:'instant'});
-  });
-  syncFlip();
-  showPage(0, false);
-  syncWish();
+    if (visible) window.scrollBy({top:visible.getBoundingClientRect().top - before, behavior:'instant'});
+  }
+  language.addEventListener('click', () => setLanguage(!chinese));
 
   // Scrolling and keyboard navigation leave normal browser scrolling intact.
   const sections = $$('main > section');
@@ -329,7 +353,6 @@
       if (activeSection() === scrapbook || scrapbook.contains(event.target)) {
         event.preventDefault();
         showPage(page + (event.key === 'ArrowRight' ? 1 : -1));
-        playSong();
       }
     }
   });
@@ -422,4 +445,6 @@
     });
     frame = pieces.length ? requestAnimationFrame(draw) : 0;
   }
+
+  setLanguage(true, false);
 })();
