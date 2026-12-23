@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#fff8ef">
+  <title>Happy birthday, my baby ♡</title>
+  <link rel="icon" href="art/heart.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/script.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="wish.js" defer></script>
+  <script src="birthday.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 48 36">
+      <rect x="2" y="3" width="44" height="30" rx="4" fill="#fffaf1" stroke="currentColor" stroke-width="2.75"/>
+      <path d="M4 31 20 15h8l16 16M4 5l20 16L44 5" fill="#ffd5d6" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M24 26C6 14 21 9 24 16C28 9 42 14 24 26Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 40 36">
+      <path fill="currentColor" d="M20 35C15 31 0 20 1 10 2-2 16-2 20 8 27-4 40 1 39 12 38 21 26 30 20 35Z"/>
+    </symbol>
+    <symbol id="heartline" viewBox="0 0 68 61">
+      <path d="M35 55C20 47-5 19 7 8c9-8 22 6 25 15C37 8 52-4 60 7c11 15-12 38-30 51" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="glint" viewBox="0 0 38 46">
+      <path fill="currentColor" d="M19 0C21 17 23 20 38 23 22 26 22 28 19 46 16 28 15 26 0 23 16 19 16 18 19 0Z"/>
+    </symbol>
+    <symbol id="rays" viewBox="0 0 64 61">
+      <path d="M10 40 1 37M30 29 10 7M45 17 43 2" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="M6 4a1.7 1.7 0 0 1 2.6-1.4l13 8a1.65 1.65 0 0 1 0 2.8l-13 8A1.7 1.7 0 0 1 6 20Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="replay" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 32 28">
+      <g stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round">
+        <path d="M4 7h5l2-4h10l2 4h5q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/>
+        <circle cx="16" cy="16" r="5.7"/>
+      </g>
+      <circle cx="25.5" cy="11.5" fill="currentColor" r="1.35"/>
+    </symbol>
+  </svg>
+  <audio id="song" preload="auto" src="media/song.mp3" loop></audio>
+  <header class="topbar">
+    <div class="header-inner">
+      <a class="brand" href="#cover">
+        <svg aria-hidden="true"><use href="#mail"/></svg>
+        <span data-zh="来自尼泊尔">From Nepal</span>
+      </a>
+      <nav aria-label="Chapters">
+        <a href="#story" data-zh="我们的故事">Our story</a>
+        <a href="#memories" data-zh="回忆册">Scrapbook</a>
+        <a href="#wish" data-zh="许个愿">Make a wish</a>
+        <a href="#letter" data-zh="情书">Love letter</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="language" lang="zh-CN" aria-label="切换到中文">中文</button>
+        <button id="music" type="button" aria-pressed="false">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Play song</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="greeting">
+      <div class="cover-center">
+        <div class="cover-copy">
+          <h1 id="greeting">
+            <span class="birthday-line"><svg class="rays decoration"><use href="#rays"/></svg>Happy birthday,</span>
+            <span class="script love">my baby<svg class="heart-sketch"><use href="#heartline"/></svg></span>
+          </h1>
+          <p class="chinese" lang="zh-CN">生日快乐，我的宝贝</p>
+          <p class="intro" data-zh="尼泊尔刚到午夜。真想伸手穿过屏幕，紧紧抱住你。">It’s midnight in Nepal. I wish I could reach through this screen and squeeze you.</p>
+          <a href="#story" class="pill primary" id="open">
+            <svg aria-hidden="true"><use href="#mail"/></svg>
+            <span data-zh="打开你的惊喜">Open your surprise</span>
+          </a>
+        </div>
+        <div class="showpiece">
+          <div class="souvenir">
+            <button class="cover-card" id="flip" type="button" aria-pressed="false" aria-label="Flip our photo">
+              <span class="polaroid front">
+                <img src="art/lakeside.webp" width="1254" height="1254" alt="A tiny sculpture of the two of us at the lake" fetchpriority="high">
+                <span class="caption"><span data-zh="你和我">you &amp; me</span> <svg><use href="#heartline"/></svg></span>
+              </span>
+              <span class="polaroid back">
+                <img src="stills/laughing.jpg" alt="Both of us laughing at Mangal Bazaar">
+                <span class="caption"><span data-zh="最喜欢你这样笑">that laugh of yours</span> <svg><use href="#heartline"/></svg></span>
+              </span>
+            </button>
+            <div class="gingham tape"></div>
+            <div class="sticker bow"></div>
+            <div class="sticker daisy"></div>
+          </div>
+          <div class="sticker balloon red"></div>
+          <div class="sticker balloon pink"></div>
+          <svg class="twinkle big decoration"><use href="#glint"/></svg>
+          <svg class="twinkle tiny decoration"><use href="#glint"/></svg>
+          <span class="scribble" aria-hidden="true">
+            <svg viewBox="0 0 87 61"><path d="M85 53C22 75 68 0 54 32S12 53 6 5M1 17 6 4 18 11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-zh="翻过来看看">flip me!</span>
+          </span>
+        </div>
+      </div>
+      <div class="edge"></div>
+    </section>
+
+    <section id="story" class="story" aria-labelledby="story-title">
+      <div class="stage">
+        <div class="player exhibit">
+          <div class="disk"><div class="label"><svg><use href="#heart"/></svg></div></div>
+          <button class="sleeve" type="button" aria-label="Play our song">
+            <span class="first-song" lang="en">One more song</span>
+            <img src="stills/guitar.jpg" alt="Playing guitar beside you">
+            <span class="side-a"><svg><use href="#play"/></svg> <span class="sleeve-label">Play our song</span></span>
+          </button>
+          <p class="nickname">Cutieee 😘</p>
+        </div>
+        <div class="copy exhibit">
+          <h2 id="story-title" data-zh="还记得那个语音房吗？">Remember that random VC?</h2>
+          <p data-zh="那么多 Discord 服务器，我们偏偏进了同一个。偏偏你在，我又刚好唱起了 Ed Sheeran 的《Perfect》。">Of all the Discord servers, we ended up in the same one. And of all the times I could’ve sung <i>Perfect</i> by Ed Sheeran, I sang it when you were there.</p>
+          <p data-zh="你笑了，又让我唱一首。宝贝，你知道吗？我现在想起那天，最先想起来的就是你的笑声。">You laughed and asked for another song. Baby, do you know that your laugh is the first thing I remember about that night?</p>
+          <p data-zh="我觉得是缘分让我们进了同一个语音房。至于后来那条私信，嘿嘿，那可是我自己发的。">I think fate got us into that call. I’ll take credit for the DM though. 😌</p>
+          <a href="#memories" class="text-action" data-zh="一起翻翻回忆册">Look what came of it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories" id="memories" aria-labelledby="memories-title">
+      <div class="album-wrap">
+        <div class="album-heading">
+          <h2 id="memories-title" data-zh="我们的第九个月">Nine months of us.</h2>
+          <p data-zh="每个月的一号都是我们的纪念日。可我最想念的，还有中间那些平平常常的日子。">The first of every month is ours. I miss all the little days in between, too.</p>
+        </div>
+        <div class="book exhibit">
+          <div class="photo-page">
+            <div class="frame primary-photo"><img id="snap" src="stills/us.jpg" alt="Together at Mangal Bazaar"></div>
+            <div class="frame small-photo"><img id="extra" src="stills/rooftop.jpg" alt="A rooftop in Nepal"></div>
+            <div class="sticker red seal"></div>
+            <div class="note-area">
+              <button id="joke" type="button" aria-expanded="false">
+                <span class="note-lead" data-zh="我又开始唠叨的时候…">When I talk too much…</span>
+                <span class="note-punch" hidden>“halla matane” 🤭</span>
+                <span class="note-end" hidden data-zh="好啦，安静三秒。">Okay, three seconds of silence.</span>
+              </button>
+            </div>
+          </div>
+          <div class="binding" aria-hidden="true"></div>
+          <div class="video-page">
+            <div class="caption-box" aria-live="polite">
+              <h3 id="moment-title"></h3>
+              <p id="moment-copy"></p>
+            </div>
+            <button id="film" type="button" aria-haspopup="dialog">
+              <img src="media/bazaar.jpg" alt="" id="poster">
+              <span><svg><use href="#play"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="album-tools">
+          <div class="pages" aria-label="Album pages">
+            <button type="button" id="previous" data-zh="上一页">Previous</button>
+            <div class="page-dots"></div>
+            <button type="button" id="next" data-zh="下一页">Next</button>
+          </div>
+          <button id="booth-button" type="button" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#camera"/></svg><span data-zh="大头贴">Photo booth</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wish" class="wish" aria-labelledby="wish-title">
+      <div class="stage">
+        <div class="copy exhibit">
+          <h2 id="wish-title" data-zh="宝贝，许个愿吧。">Make a wish, baby.</h2>
+          <p id="wish-copy" data-zh="闭上眼睛，想一件你最盼着的事。先别告诉我，等你想好了就把蜡烛吹灭吧。">Close your eyes for a second. Think of something you really, really want. Keep it a secret, even from me.</p>
+          <button type="button" class="pill" id="blow">
+            <svg><use href="#glint"/></svg>
+            <span data-zh="吹灭蜡烛">Blow out the candle</span>
+          </button>
+          <div class="made-wish" hidden>
+            <a href="#letter" class="pill"><svg><use href="#mail"/></svg><span data-zh="读一读我的信">Read my letter</span></a>
+            <button type="button" id="relight" data-zh="再点一次">Light it again</button>
+          </div>
+        </div>
+        <div class="cake-stage">
+          <div id="cake"></div>
+          <svg class="twinkle decoration"><use href="#glint"/></svg>
+          <svg class="twinkle decoration"><use href="#glint"/></svg>
+          <svg class="twinkle decoration"><use href="#glint"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter" id="letter" aria-labelledby="letter-title">
+      <article class="paper exhibit">
+        <div class="sticker bow"></div>
+        <h2 id="letter-title" class="script" data-zh="我的宝贝，">My baby,</h2>
+        <p data-zh="今天要是能陪在你身边，我想把全世界的人都叫来给你过生日，再当着所有人的面亲你一口。然后呢？然后就请大家回家吧，剩下的时间我要一个人霸占你。">If I were there today, I’d throw you a party and invite the whole world. I’d kiss you in front of everybody. Then I’d ask them all to leave because, honestly, I want you all to myself.</p>
+        <p data-zh="我想抱着你，把脸埋在你的头发里，闻着你身上熟悉的味道，就这样赖上一整天。想你想得说个没完，直到你忍不住来一句 “halla matane”。好嘛，我闭嘴，再亲你一下。">I’d bury my face in your hair and breathe you in and just stay like that all day. I’d tell you how much I’ve missed you until you hit me with a “halla matane.” Okay baby, I’ll shut up. Come here and let me kiss you again.</p>
+        <p data-zh="还记得蓝色大大的 15 号牌下面那张照片吗？你抱着花，抬头看着我笑。每次看到那张照片，我都有点羡慕那时候的自己。那天，我只要往前走一步就能抱到你。">You know that picture of us under the big blue 15? You’re holding those flowers and looking up at me, smiling. I get a little jealous of the guy in that picture. All he had to do was take one step and he could hug you.</p>
+        <p data-zh="新的一岁，希望你有好多好多笑到肚子疼的日子。也希望在你觉得累的时候，你知道，就算只是安安静静地陪着你，我也很乐意。">This year I hope you laugh so hard your stomach hurts, a lot. And on the days you’re tired, I hope you know you can call me and say absolutely nothing. I’d love that too.</p>
+        <p data-zh="要是能回到那个语音房，我还是会唱给你听，还是会给你发那条私信。真好，那天你让我再唱一首。">I’d join that random VC again. I’d sing for you again. And I’d still send that DM.</p>
+        <p class="last-line" data-zh="生日快乐，我的宝贝。我爱你。">Happy birthday, my baby. I love you.</p>
+        <div class="signoff"><span class="script" data-zh="永远爱你的我">Always yours</span><svg><use href="#heartline"/></svg></div>
+        <div class="sticker daisy"></div>
+      </article>
+      <div class="finish">
+        <a class="text-action" href="#cover"><svg><use href="#replay"/></svg><span data-zh="回到开头">Back to the beginning</span></a>
+        <button class="text-action" type="button" id="encore"><svg><use href="#play"/></svg><span data-zh="再听一次我们的歌">Play our song again</span></button>
+      </div>
+    </section>
+  </main>
+  <dialog id="cinema" aria-labelledby="video-title">
+    <div class="movie-tools">
+      <strong id="video-title"></strong>
+      <button type="button" id="close" aria-label="Close video">×</button>
+    </div>
+    <video controls playsinline muted preload="none"></video>
+    <p id="listen-note" data-zh="想听原声，可以打开视频的声音。">Unmute the video to hear the original sound.</p>
+  </dialog>
+  <dialog id="booth" aria-labelledby="booth-title">
+    <button type="button" class="close-booth" aria-label="Close photo booth">×</button>
+    <div class="printer">
+      <div class="slot"><img src="art/our-photo-strip.png" width="720" height="2370" alt="Three photos of us at Mangal Bazaar"></div>
+    </div>
+    <div class="print-text">
+      <h2 id="booth-title" data-zh="最后那张我最喜欢。">That last one.</h2>
+      <p data-zh="你看，我们俩笑起来眼睛都没了。🥹">Look at us. We’re both smiling so hard our eyes disappeared. 🥹</p>
+      <a class="pill" href="art/our-photo-strip.png" download="You-and-me.png"><svg><use href="#heart"/></svg><span data-zh="保存大头贴">Save our photo strip</span></a>
+    </div>
+  </dialog>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
